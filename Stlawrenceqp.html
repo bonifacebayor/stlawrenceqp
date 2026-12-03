@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>St. Lawrence Quasi Parish | Tizza, Jirapa Municipal(Ghana)</title>
+  <style>
+    :root {
+      --navy: #14284b;
+      --burgundy: #7a1c24;
+      --gold: #c99738;
+      --cream: #faf8f4;
+      --white: #ffffff;
+      --text: #1f2937;
+      --muted: #5a6577;
+      --border: #e5e0d8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, serif;
+      color: var(--text);
+      background-color: var(--cream);
+      line-height: 1.65;
+    }
+
+    /* Header & Navigation */
+    header {
+      background-color: var(--navy);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--white);
+    }
+
+    .brand-cross {
+      font-size: 1.6rem;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 1.05rem;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.35rem;
+      align-items: center;
+    }
+
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.93rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    .btn-donate-nav {
+      background-color: var(--burgundy);
+      padding: 0.45rem 0.95rem;
+      border-radius: 5px;
+      border: 1px solid var(--gold);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: var(--white);
+      font-size: 1.2rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    /* Hero Section with Front Parish Photo (Tizza3.jpg) */
+    .hero {
+      background: linear-gradient(rgba(20, 40, 75, 0.78), rgba(122, 28, 36, 0.75)),
+        url('Tizza3.jpg') center/cover no-repeat;
+      background-color: var(--navy);
+      color: var(--white);
+      text-align: center;
+      padding: 5rem 1.25rem 6rem;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(20, 40, 75, 0.75);
+      border: 1px solid var(--gold);
+      color: #f7dfa8;
+      padding: 0.35rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      margin-bottom: 0.75rem;
+      line-height: 1.2;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero p {
+      max-width: 670px;
+      margin: 0 auto 1.75rem;
+      font-size: 1.08rem;
+      color: #f1f5f9;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.4rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s, opacity 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.95;
+    }
+
+    .btn-gold {
+      background-color: var(--gold);
+      color: var(--navy);
+    }
+
+    .btn-outline {
+      background-color: rgba(20, 40, 75, 0.55);
+      color: var(--white);
+      border: 1.5px solid var(--white);
+    }
+
+    /* Quick Mass Schedule Card */
+    .schedule-banner {
+      max-width: 1080px;
+      margin: -2.75rem auto 2.5rem;
+      padding: 0 1.25rem;
+    }
+
+    .schedule-card {
+      background: var(--white);
+      border-top: 4px solid var(--gold);
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(20, 40, 75, 0.12);
+      padding: 1.75rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .schedule-item h3 {
+      color: var(--burgundy);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      margin-bottom: 0.35rem;
+    }
+
+    .schedule-item .time {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .schedule-item p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    /* Main Sections */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3.5rem 1.25rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-header h2 {
+      font-family: Georgia, serif;
+      color: var(--navy);
+      font-size: 1.9rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-header .divider {
+      width: 60px;
+      height: 3px;
+      background-color: var(--gold);
+      margin: 0.5rem auto 0.75rem;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* Grid Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.6rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    .card h3 {
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+      font-size: 1.2rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* About & Location Split */
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .info-box {
+      background: var(--white);
+      border-left: 4px solid var(--navy);
+      padding: 1.5rem;
+      border-radius: 6px;
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .info-list {
+      list-style: none;
+      margin-top: 0.75rem;
+    }
+
+    .info-list li {
+      padding: 0.55rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+
+    .info-list li:last-child {
+      border-bottom: none;
+    }
+
+    /* Parish Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .gallery-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 270px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-caption {
+      padding: 1rem 1.25rem;
+      font-size: 0.92rem;
+      color: var(--navy);
+      font-weight: 600;
+      text-align: center;
+    }
+
+    /* Offertory / Giving Box */
+    .giving-section {
+      background-color: var(--navy);
+      color: var(--white);
+      border-radius: 12px;
+      padding: 2.5rem 1.75rem;
+      text-align: center;
+      max-width: 1060px;
+      margin: 1rem auto 3.5rem;
+    }
+
+    .giving-section h2 {
+      font-family: Georgia, serif;
+      color: var(--gold);
+      margin-bottom: 0.6rem;
+    }
+
+    .giving-section p {
+      max-width: 620px;
+      margin: 0 auto 1.5rem;
+      color: #e2e8f0;
+    }
+
+    .momo-box {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(201, 151, 56, 0.6);
+      padding: 1.15rem 1.75rem;
+      border-radius: 8px;
+      font-size: 1rem;
+      line-height: 1.85;
+    }
+
+    /* Contact Form */
+    form {
+      display: grid;
+      gap: 1rem;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--navy);
+    }
+
+    /* Footer */
+    footer {
+      background-color: #0e1d36;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 2.25rem 1.25rem;
+      font-size: 0.9rem;
+    }
+
+    footer strong {
+      color: var(--white);
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      nav ul {
+        display: none;
+        flex-direction: column;
+        background: var(--navy);
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: 1rem 1.25rem 1.5rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+        align-items: flex-start;
+      }
+
+      nav ul.open {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#home" class="brand">
+        <span class="brand-cross" aria-hidden="true">&#10013;</span>
+        <div class="brand-text">
+          <strong>St. Lawrence Quasi Parish</strong>
+          <span>Tizza &bull; Diocese of Wa, Ghana</span>
+        </div>
+      </a>
+
+      <button class="menu-toggle" id="menuBtn" aria-label="Toggle Menu">&#9776;</button>
+
+      <nav>
+        <ul id="navMenu">
+          <li><a href="#masses">Mass Times</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#gallery">Church Photos</a></li>
+          <li><a href="#sacraments">Sacraments</a></li>
+          <li><a href="#ministries">Ministries</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#giving" class="btn-donate-nav">Offertory</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <div class="hero" id="home">
+    <div class="hero-badge">Catholic Diocese of Wa &bull; Jirapa Municipal</div>
+    <h1>Welcome to St. Lawrence Quasi Parish</h1>
+    <p>
+      A Christ-centered Catholic community rooted in faith, prayer, and service in Tizza,
+      Upper West Region, Ghana. All visitors are warmly welcome!
+    </p>
+    <div class="hero-actions">
+      <a href="#masses" class="btn btn-gold">Mass &amp; Confession Schedule</a>
+      <a href="#contact" class="btn btn-outline">Request a Mass / Contact Office</a>
+    </div>
+  </div>
+
+  <!-- Highlighted Mass Schedule -->
+  <div class="schedule-banner" id="masses">
+    <div class="schedule-card">
+      <div class="schedule-item">
+        <h3>Sunday First Mass</h3>
+        <div class="time">8:30 AM &ndash; 10:30 AM</div>
+        <p>Main Parish Church, Tizza &bull; Morning Eucharistic Celebration</p>
+      </div>
+      <div class="schedule-item">
+        <h3>Sunday Second Mass</h3>
+        <div class="time">10:30 AM &ndash; 12:30 PM</div>
+        <p>Main Parish Church, Tizza &bull; Mid-Morning Eucharistic Celebration</p>
+      </div>
+      <div class="schedule-item">
+        <h3>Weekday Daily Mass</h3>
+        <div class="time">6:00 AM &ndash; 7:30 AM</div>
+        <p>Monday to Friday &bull; Morning Eucharistic Celebration</p>
+      </div>
+      <div class="schedule-item">
+        <h3>Confession &amp; Mass Requests</h3>
+        <div class="time">8:00 AM &ndash; 5:00 PM</div>
+        <p><strong>Confession:</strong> Last Friday of every month.<br /><strong>Mass Requests &amp; Contact:</strong> Saturdays, 4:30 PM &ndash; 6:30 PM.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- About & Location Section -->
+  <section id="about">
+    <div class="section-header">
+      <h2>Our Parish Community</h2>
+      <div class="divider"></div>
+      <p>Serving the faithful of Tizza and surrounding communities within the Catholic Diocese of Wa.</p>
+    </div>
+
+    <div class="about-grid">
+      <div>
+        <h3 style="color: var(--navy); margin-bottom: 0.75rem;">Faith &amp; Fellowship in Tizza</h3>
+        <p style="margin-bottom: 1rem;">
+          Under the pastoral care of the <strong>Catholic Diocese of Wa</strong>, led by
+          <strong>Most Rev. Francis Bonmansaan</strong>, and our Parish Priest / Rector,
+          <strong>Rev. Fr. Fabian Bebora</strong>, St. Lawrence Quasi Parish gathers the faithful
+          of Tizza to celebrate the Holy Eucharist and live out the Gospel of Christ.
+        </p>
+        <p style="margin-bottom: 1rem;">
+          Inspired by our patron, <strong>St. Lawrence, Deacon and Martyr</strong>, we celebrate Sunday Masses
+          from <strong>8:30 AM &ndash; 10:30 AM</strong> and <strong>10:30 AM &ndash; 12:30 PM</strong>,
+          as well as weekday Masses from Monday to Friday at <strong>6:00 AM &ndash; 7:30 AM</strong>.
+        </p>
+        <p>
+          <strong>All visitors are welcome</strong> to worship with us and join our parish family in Tizza.
+        </p>
+      </div>
+
+      <div class="info-box">
+        <h3 style="color: var(--navy);">Parish Directory &amp; Quick Facts</h3>
+        <ul class="info-list">
+          <li><strong>Parish Name:</strong> St. Lawrence Quasi Parish</li>
+          <li><strong>Diocese:</strong> Catholic Diocese of Wa</li>
+          <li><strong>Bishop of Wa:</strong> Most Rev. Francis Bonmansaan</li>
+          <li><strong>Parish Priest / Rector:</strong> Rev. Fr. Fabian Bebora</li>
+          <li><strong>Location:</strong> Tizza, Jirapa Municipal, Upper West Region, Ghana</li>
+          <li><strong>Parish Phone &amp; MoMo:</strong> <a href="tel:+233241212088" style="color: var(--burgundy); font-weight: 600; text-decoration: none;">0241212088</a></li>
+          <li><strong>Parish Email:</strong> <a href="mailto:stlawrenceqp12@gmail.com" style="color: var(--burgundy); text-decoration: none;">stlawrenceqp12@gmail.com</a></li>
+          <li><strong>Feast Day:</strong> August 10 (St. Lawrence)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parish Photos Gallery -->
+  <section id="gallery">
+    <div class="section-header">
+      <h2>Our Parish Church in Tizza</h2>
+      <div class="divider"></div>
+      <p>St. Lawrence Quasi Parish &mdash; Tizza, Jirapa Municipal.</p>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="gallery-card">
+        <img src="Tizza3.jpg" alt="Front Entrance of St. Lawrence Quasi Parish Church in Tizza" />
+        <div class="gallery-caption">Main Entrance &mdash; St. Lawrence Quasi Parish, Tizza</div>
+      </div>
+      <div class="gallery-card">
+        <img src="Tizza2.jpg" alt="Side View of St. Lawrence Quasi Parish Church in Tizza" />
+        <div class="gallery-caption">Parish Church Compound &mdash; Tizza, Jirapa Municipal</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sacraments Section -->
+  <section id="sacraments">
+    <div class="section-header">
+      <h2>Sacraments &amp; Pastoral Care</h2>
+      <div class="divider"></div>
+      <p>Preparing for the sacraments at St. Lawrence Quasi Parish.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3>Sacrament of Reconciliation</h3>
+        <p>
+          Confessions are heard from <strong>8:00 AM to 5:00 PM on the last Friday of every month</strong>,
+          or by appointment with <strong>Rev. Fr. Fabian Bebora</strong> for the sick and elderly.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Baptism, Communion &amp; Confirmation</h3>
+        <p>
+          Infant baptisms are scheduled with the Parish Priest after parent and godparent preparation.
+          Children, youth, and adult converts enroll through our Catechism / RCIA classes.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Holy Matrimony &amp; Sick Calls</h3>
+        <p>
+          Couples planning marriage should contact the parish office at least 6 months in advance.
+          For Anointing of the Sick or home communion, call <strong>0241212088</strong> immediately.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ministries & Societies Section -->
+  <section id="ministries">
+    <div class="section-header">
+      <h2>Parish Ministries &amp; Societies</h2>
+      <div class="divider"></div>
+      <p>Get involved in liturgical service, youth formation, and community outreach.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3>Liturgical Ministries</h3>
+        <p>Parish Choir, Lectors, Mass Servers (Altar Boys &amp; Girls), and Church Wardens serving our Sunday and weekday Masses.</p>
+      </div>
+      <div class="card">
+        <h3>Youth &amp; Lay Societies</h3>
+        <p>Catholic Youth Organization (CYO), Christian Mothers Association, St. Theresa's Society, and Knights &amp; Ladies of Marshall / St. John.</p>
+      </div>
+      <div class="card">
+        <h3>Small Christian Communities</h3>
+        <p>Neighborhood prayer groups across Tizza meeting weekly for Scripture sharing, mutual support, and charity.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Offertory / Giving Box -->
+  <div class="giving-section" id="giving">
+    <h2>Parish Offertory &amp; Project Support</h2>
+    <p>
+      Your tithes, Sunday offertory, and development contributions support liturgy, catechesis,
+      and the growth of St. Lawrence Quasi Parish in Tizza.
+    </p>
+    <div class="momo-box">
+      <strong>Official Parish Mobile Money (MoMo):</strong><br />
+      MoMo Number: <strong style="color: var(--gold); font-size: 1.15rem;">0241212088</strong><br />
+      Account Name: <strong>St. Lawrence Quasi Parish &mdash; Tizza</strong><br />
+      <span style="font-size: 0.88rem; color: #cbd5e1;">You may also present offertory during Mass or at the Parish Office on Saturdays (4:30 PM &ndash; 6:30 PM).</span>
+    </div>
+  </div>
+
+  <!-- Contact & Mass Intention Request -->
+  <section id="contact">
+    <div class="section-header">
+      <h2>Contact Parish Office &amp; Mass Intentions</h2>
+      <div class="divider"></div>
+      <p>In-person Mass requests and office contact hours are every Saturday from 4:30 PM to 6:30 PM, or message us directly via WhatsApp.</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="info-box">
+        <h3 style="color: var(--navy); margin-bottom: 0.5rem;">Parish Office &amp; Contact Details</h3>
+        <p style="margin-bottom: 1rem;">
+          <strong>St. Lawrence Quasi Parish</strong><br />
+          Tizza, Jirapa Municipal<br />
+          Upper West Region, Ghana<br /><br />
+          <strong>Parish Priest / Rector:</strong> Rev. Fr. Fabian Bebora<br />
+          <strong>Phone &amp; MoMo:</strong> <a href="tel:+233241212088" style="color: var(--burgundy); font-weight: 600;">0241212088</a><br />
+          <strong>Email:</strong> <a href="mailto:stlawrenceqp12@gmail.com" style="color: var(--burgundy);">stlawrenceqp12@gmail.com</a>
+        </p>
+        <p style="margin-bottom: 1rem;">
+          <strong>Parish Schedule:</strong><br />
+          &bull; Sundays: 8:30 AM &ndash; 10:30 AM &amp; 10:30 AM &ndash; 12:30 PM<br />
+          &bull; Mon &ndash; Fri: 6:00 AM &ndash; 7:30 AM<br />
+          &bull; Saturdays (Mass Requests &amp; Contact Hours): 4:30 PM &ndash; 6:30 PM<br />
+          &bull; Confession: Last Friday of every month (8:00 AM &ndash; 5:00 PM)
+        </p>
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=Tizza+Jirapa+Upper+West+Region+Ghana"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-gold"
+        >
+          Open Tizza on Google Maps
+        </a>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom: 1rem;">Send Mass Intention / Inquiry via WhatsApp</h3>
+        <form id="parishForm">
+          <input type="text" id="fullName" placeholder="Your Full Name" required />
+          <input type="tel" id="phone" placeholder="Your Phone / WhatsApp Number (e.g., 024...)" required />
+          <select id="topic">
+            <option value="Sunday First Mass Intention (8:30 AM - 10:30 AM)">Sunday First Mass Intention (8:30 AM &ndash; 10:30 AM)</option>
+            <option value="Sunday Second Mass Intention (10:30 AM - 12:30 PM)">Sunday Second Mass Intention (10:30 AM &ndash; 12:30 PM)</option>
+            <option value="Weekday Mass Intention (Mon-Fri, 6:00 AM - 7:30 AM)">Weekday Mass Intention (Mon&ndash;Fri, 6:00 AM &ndash; 7:30 AM)</option>
+            <option value="Baptism / Catechism">Baptism or Catechism Inquiry</option>
+            <option value="Marriage Preparation">Marriage Preparation</option>
+            <option value="General Inquiry">General Parish Inquiry</option>
+          </select>
+          <textarea id="message" rows="4" placeholder="Write your message or Mass intention details here..." required></textarea>
+          <button type="submit" class="btn btn-gold" style="width: 100%;">Send Message via WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p><strong>St. Lawrence Quasi Parish &mdash; Tizza</strong></p>
+    <p>Catholic Diocese of Wa &bull; Jirapa Municipal, Upper West Region, Ghana</p>
+    <p style="margin-top: 0.4rem;">Phone &amp; MoMo: 0241212088 &bull; Email: stlawrenceqp12@gmail.com</p>
+    <p style="margin-top: 0.5rem; font-size: 0.82rem;">
+      All Visitors Are Welcome &bull; &copy; 2026 St. Lawrence Quasi Parish
+    </p>
+  </footer>
+
+  <script>
+    // Mobile navigation toggle
+    const menuBtn = document.getElementById("menuBtn");
+    const navMenu = document.getElementById("navMenu");
+
+    menuBtn.addEventListener("click", () => {
+      navMenu.classList.toggle("open");
+    });
+
+    navMenu.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navMenu.classList.remove("open");
+      });
+    });
+
+    // Direct WhatsApp integration for St. Lawrence Quasi Parish
+    const PARISH_WHATSAPP = "233241212088";
+    const parishForm = document.getElementById("parishForm");
+
+    parishForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("fullName").value;
+      const phone = document.getElementById("phone").value;
+      const topic = document.getElementById("topic").value;
+      const message = document.getElementById("message").value;
+
+      const text = `Hello St. Lawrence Quasi Parish Tizza,%0A%0A*Topic:* ${encodeURIComponent(topic)}%0A*Name:* ${encodeURIComponent(name)}%0A*Phone:* ${encodeURIComponent(phone)}%0A*Message:* ${encodeURIComponent(message)}`;
+
+      window.open(`https://wa.me/${PARISH_WHATSAPP}?text=${text}`, "_blank");
+    });
+  </script>
+</body>
+</html>
